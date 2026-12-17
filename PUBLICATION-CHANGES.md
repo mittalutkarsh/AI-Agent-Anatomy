@@ -10,3 +10,4 @@ The approved narrative, figures and studies are unchanged. These edits exist so 
 - The loopback address inside source/wire.py is unchanged. It is the scripted local adapter, not a site link.
 - No open-source license was selected. LICENSE is all rights reserved.
 - Attribution beyond the copyright notice is left for the owner.
+- Inline step frames used loading="lazy" on data-URI PNGs. Chromium never decoded them, including frames already in view. That attribute was removed from those images only. Iframe players are unchanged.
