@@ -1,0 +1,139 @@
+{
+  "ok": true,
+  "examples": [
+    {
+      "topic": "e01",
+      "source_sha256": "1c41a57288a38feeb027f097447c8f35eab4fdcda4c16238f527d6605f79f069",
+      "result": {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "chosen_probability": 0.9932426810264587,
+        "stop": "fixture_exhausted"
+      }
+    },
+    {
+      "topic": "e02",
+      "source_sha256": "c50a503b8e2bf664bf75364b7e84757496fc18f143409df56879d3fe40fc0931",
+      "result": {
+        "status": "ready",
+        "estimated_tokens": 34,
+        "retained": [
+          0,
+          1,
+          10
+        ]
+      }
+    },
+    {
+      "topic": "e03",
+      "source_sha256": "5fe9236a515f989c94770b88918457df5ffff52d2915604c2098fa3f9f5ca65e",
+      "result": {
+        "documents": [
+          "deploy_rollback.md",
+          "log_patterns.md"
+        ],
+        "fit_count": 1
+      }
+    },
+    {
+      "topic": "e04",
+      "source_sha256": "f25004682b633bde89a491a57778f726724d4eeb9a0f11cbc57f2c8c1da2bea7",
+      "result": {
+        "accepted": 2,
+        "rejected": 3,
+        "errors": [
+          "parse_error:ValidationError",
+          "parse_error:KeyError",
+          "parse_error:JSONDecodeError"
+        ]
+      }
+    },
+    {
+      "topic": "e05",
+      "source_sha256": "b254f2ff45806638f84fb0a7102e7d1a1b9b68f73291e9b101256a7216a8bb53",
+      "result": {
+        "calls": 5,
+        "tools": 4,
+        "toy_version": "v41",
+        "service_health": "not measured"
+      }
+    },
+    {
+      "topic": "e06",
+      "source_sha256": "6870f25c954acc464c2a4882f6e81e513504b210ad9b8b9ddb9bb4c350e2783b",
+      "result": {
+        "state": "completed",
+        "events": 3,
+        "model_calls": 0,
+        "tool_executions": 0
+      }
+    },
+    {
+      "topic": "e07",
+      "source_sha256": "3497a0758fcb5d6749066f9c3f177d638e9a4513a98c400a871f1de6a054169f",
+      "result": {
+        "summary": "INCIDENT_SUMMARY: deploy=v42, payment_timeout_ms=800, error_rate=0.061",
+        "tokens": 21,
+        "raw_tokens": 17,
+        "retained": [
+          {
+            "fact": "deploy=v42",
+            "line": 1
+          },
+          {
+            "fact": "payment_timeout_ms=800",
+            "line": 2
+          },
+          {
+            "fact": "error_rate=0.061",
+            "line": 3
+          }
+        ],
+        "omitted": [],
+        "reason": "facts_retained"
+      }
+    },
+    {
+      "topic": "e08",
+      "source_sha256": "7144e867e7c8d11e9774736c99df2b1f2522f853bb04593e6e45af505b7ab01d",
+      "result": {
+        "status": "limited",
+        "reason": "model_call_budget_exhausted",
+        "final_message": null,
+        "calls": 1
+      }
+    },
+    {
+      "topic": "e09",
+      "source_sha256": "344796b4d26a71f45f0580793731909328424120f4a5dbb549f11e43c1518c13",
+      "result": {
+        "regressions_matched": 3,
+        "cases": [
+          {
+            "case": "high_error",
+            "status": "blocked",
+            "toy_effects": 0
+          },
+          {
+            "case": "low_error",
+            "status": "completed",
+            "toy_effects": 0
+          },
+          {
+            "case": "logs_failure",
+            "status": "completed",
+            "toy_effects": 0
+          }
+        ],
+        "operational_recovery": "not measured"
+      }
+    }
+  ]
+}

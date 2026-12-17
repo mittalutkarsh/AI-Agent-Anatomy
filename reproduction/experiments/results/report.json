@@ -1,0 +1,94 @@
+{
+  "suite": "incident_alpha",
+  "llm_mode": "deterministic_scripted_simulation",
+  "citations": {
+    "RAG": "arXiv:2005.11401 (Lewis et al.)",
+    "ReAct": "arXiv:2210.03629 (Yao et al.)",
+    "tool_api": "OpenAI Chat Completions tool calling (docs)"
+  },
+  "experiments": [
+    {
+      "experiment": "E01",
+      "pass": true,
+      "mode": "deterministic_simulation",
+      "token_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tokens": [
+        "\u2581checkout",
+        "-",
+        "api",
+        "\u2581v",
+        "42",
+        "\u2581rollback",
+        "\u2581ok"
+      ],
+      "cumulative_logprob": -0.04746153252199292,
+      "ms_per_token_synthetic": 0.0183,
+      "temperature": 0.7,
+      "vocab_size": 8
+    },
+    {
+      "experiment": "E02",
+      "pass": true,
+      "total_tokens": 117,
+      "dropped_turns": 3,
+      "message_count": 8
+    },
+    {
+      "experiment": "E03",
+      "pass": true,
+      "precision_at_1": 1.0,
+      "precision_at_3": 1.0
+    },
+    {
+      "experiment": "E04",
+      "pass": true,
+      "valid_ok": 2,
+      "invalid_caught": 3,
+      "error_taxonomy": {
+        "parse_error": 3
+      }
+    },
+    {
+      "experiment": "E05",
+      "pass": true,
+      "steps": 5,
+      "trace_sha256_prefix": "a21a663698577265",
+      "mode": "scripted_simulation_not_live_llm"
+    },
+    {
+      "experiment": "E06",
+      "pass": true,
+      "events": 3
+    },
+    {
+      "experiment": "E07",
+      "pass": true,
+      "raw_tokens": 176,
+      "summary_tokens": 28,
+      "tokens_saved": 148,
+      "summary": "INCIDENT_SUMMARY: payment_timeout_ms=200, error_rate=0.061, deploy=v42, error_rate=0.058"
+    },
+    {
+      "experiment": "E08",
+      "pass": true,
+      "halted_reason": "timeout_exhausted",
+      "retries": 1,
+      "steps": 2
+    },
+    {
+      "experiment": "E09",
+      "pass": true,
+      "pass_rate": 1.0,
+      "passed": 3,
+      "total": 3
+    }
+  ]
+}

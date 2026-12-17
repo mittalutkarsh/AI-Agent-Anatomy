@@ -1,0 +1,122 @@
+[
+  {
+    "id": "e01",
+    "title": "From logits to one appended token",
+    "caption": "E01: softmax and greedy selection on authored logits; no neural model runs.",
+    "png": "e01.png",
+    "svg": "e01.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e02",
+    "title": "A fitting request can lose its objective",
+    "caption": "C1: at a 96-token budget, preserve the objective or explicitly refuse; no answer quality is measured.",
+    "png": "e02.png",
+    "svg": "e02.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e03",
+    "title": "Fixed index, brittle lexical matching",
+    "caption": "C2: fixed corpus/query comparison; ranking ties here do not imply semantic matching.",
+    "png": "e03.png",
+    "svg": "e03.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e04",
+    "title": "Decode, validate, then authorize",
+    "caption": "E04/current runtime: JSON decoding and schema validation precede scoped approval.",
+    "png": "e04.png",
+    "svg": "e04.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e05",
+    "title": "A complete call/result batch returns to context",
+    "caption": "Actual loopback capture: two scripted tool calls, two Python results, then a final reply.",
+    "png": "e05.png",
+    "svg": "e05.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e06",
+    "title": "The harness owns execution state",
+    "caption": "E06/current runtime: model proposals cross application-owned validation and execution boundaries.",
+    "png": "e06.png",
+    "svg": "e06.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e07",
+    "title": "Keep observed values; check the entire cap",
+    "caption": "Current extractor: 800 comes from the observed log; a zero-token cap returns an explicit empty summary.",
+    "png": "e07.png",
+    "svg": "e07.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e08",
+    "title": "A limit is not a final answer",
+    "caption": "Current runtime: model-call exhaustion preserves observations and reports final_message null.",
+    "png": "e08.png",
+    "svg": "e08.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "e09",
+    "title": "Three questions require three measurements",
+    "caption": "C1\u2013C3 are controlled Python policy studies. Counts are finite conditions, not LLM intelligence scores.",
+    "png": "e09.png",
+    "svg": "e09.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 0
+  },
+  {
+    "id": "full-system",
+    "title": "Complete agent architecture",
+    "caption": "Complete system: stable architecture across five scripted model calls and four actual Python tool executions. Optional memory is not invoked; scheduling does not establish health.",
+    "png": "full-system.png",
+    "svg": "full-system.svg",
+    "dimensions": [
+      2800,
+      1800
+    ],
+    "selected_frame": 7
+  }
+]

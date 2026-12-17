@@ -1,0 +1,2 @@
+{"id": "c1", "type": "function", "function": {"name": "read_logs", "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"}}
+{"id": "c2", "type": "function", "function": {"name": "rollback_deploy", "arguments": "{\"service\": \"checkout-api\", \"target_version\": \"v41\"}"}}

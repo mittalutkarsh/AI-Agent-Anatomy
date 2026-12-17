@@ -1,0 +1,5 @@
+max_steps: 8
+inject_timeout_on_step: 2
+max_retries: 1
+approve_rollback: true
+expect_halt: timeout_exhausted

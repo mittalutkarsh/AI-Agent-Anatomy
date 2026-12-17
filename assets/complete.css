@@ -1,0 +1,63 @@
+/* Article-only preset on native DS pages; the engine remains unchanged. */
+body.agent-article{font-family:Arial,Helvetica,sans-serif;background:#f4f7fa;background-image:none}
+html:not([data-theme=dark]){--ink:#21364f;--muted:#5f7086;--rule:#cbd7e4;--paper:#f4f7fa;--card:#fcfdff;--blue:#275fca;--green:#236f60;--amber:#a76a10}
+.agent-article .wrap{grid-template-columns:205px minmax(0,1220px);gap:28px;padding:30px 20px 70px}
+.agent-article main{padding:34px 36px;min-width:0}.agent-article h1{font:600 39px/1.17 Arial,sans-serif}
+.agent-article h2{font:600 28px/1.3 Arial,sans-serif}.agent-article p{font:18px/1.72 Arial,sans-serif;max-width:84ch}
+.agent-article .idea{font-style:normal;color:var(--green)}
+.agent-article .architecture-film{margin:22px 0}.agent-article .architecture-film iframe{width:100%;height:1000px;border:1px solid var(--rule);border-radius:6px;background:#fcfdff}
+.agent-article .architecture-film figcaption,.agent-article .download-strip{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+.agent-article .download-strip{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 20px}
+.agent-article pre{font:14px/1.6 Menlo,Consolas,monospace;max-width:100%}
+.agent-article .source-code summary{font:600 15px/1.5 Arial,sans-serif;cursor:pointer;padding:14px 0}
+.agent-article .source-code pre{white-space:pre;overflow:auto}
+.agent-article .panel table{font-family:Menlo,Consolas,monospace;min-width:560px}
+.agent-article .trace .dots{flex-wrap:wrap}.agent-article .trace .ctl{flex-wrap:wrap}
+.agent-article .story .dots{flex-wrap:wrap;min-width:0;max-width:100%}
+.agent-article .panel{max-width:100%;overflow-x:auto}
+.agent-article .snapshot-alternative{font:14px/1.6 Arial,sans-serif}
+.agent-article .architecture-location{font:14px/1.6 Arial,sans-serif;margin:14px 0}
+.agent-article .architecture-location summary{cursor:pointer;color:var(--muted)}
+.agent-article .architecture-location .amini{overflow-x:auto}
+.agent-article .architecture-location .archsvg.mini{min-width:1200px;max-width:none;width:1200px}
+.agent-article .archsvg .an text{fill:#62738a}.agent-article .archsvg .an.on text{fill:#21364f}
+.agent-article .archsvg.mini .an text{opacity:1}
+.agent-article .print-poster,.agent-article .print-caption{display:none}.agent-article .part-divider{margin-top:60px;padding-top:35px;border-top:3px solid var(--rule)}
+.agent-article .edition-links{font:14px/1.7 Arial,sans-serif;border:1px solid var(--rule);padding:12px 16px;margin:18px 0}
+@media(max-width:1050px){.agent-article .wrap{grid-template-columns:minmax(0,1fr);padding:12px}.agent-article nav.toc{position:static;max-height:none}.agent-article main{padding:24px}}
+@media(max-width:600px){.agent-article main{padding:18px 14px}.agent-article h1{font-size:30px}.agent-article h2{font-size:24px}.agent-article p{font-size:17px}.agent-article .architecture-film iframe{height:1080px}}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ html,body.agent-article{background:white!important;color:#21364f!important;scroll-behavior:auto}
+ .agent-article .wrap{display:block;padding:0}.agent-article main{padding:0;border:0;max-width:none}
+ .agent-article nav,.agent-article #theme,.agent-article .architecture-film,.agent-article .story:not(.trace),.agent-article .snapshot-alternative,.agent-article .architecture-location,.agent-article .download-strip,.agent-article .edition-links,.agent-article .arch,.agent-article .amini,.agent-article main>footer,.agent-article .panel{display:none!important}
+ .agent-article p{font-size:10.5pt;line-height:1.55}.agent-article h1{font-size:25pt}.agent-article h2{font-size:18pt;break-after:avoid}
+ .agent-article .print-poster{display:block;width:100%;height:auto;break-inside:avoid;margin:15px 0}
+ .agent-article .print-caption{display:block;font-size:8.5pt;color:#5f7086;break-before:avoid}
+ .agent-article .trace .ctl{display:none}.agent-article .trace .frame{display:none!important}.agent-article .trace .frame:last-of-type{display:block!important}
+ .agent-article .trace .tw{overflow:visible}.agent-article .trace table{font-size:8.5pt}.agent-article .trace td,.agent-article .trace th{font-size:8.5pt;padding:3px 4px;white-space:normal;overflow-wrap:anywhere}
+ .agent-article .lab{break-after:avoid}.agent-article .trace{break-inside:avoid}.agent-article .source-code{break-inside:avoid}.agent-article .source-code pre{font-size:9pt;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa}
+ .agent-article .part-divider{break-before:page}.agent-article section{margin-top:20px;padding-top:16px}
+ .agent-article a{color:#275fca;text-decoration:none}.agent-article .eqblock{break-inside:avoid}.agent-article .eqsvg{max-height:48px}
+}
+/* Publication companions and the article-only native cumulative-story adapter. */
+.protocol-appendix,.full-runtime{margin:1.5rem 0;border:1px solid #cbd7e4;border-radius:7px;padding:1rem}
+.protocol-appendix summary,.full-runtime summary{cursor:pointer;font-weight:600}
+.protocol-appendix pre,.full-runtime pre,.cumulative-inspector pre{font:14px/1.55 Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfdff;color:#21364f;padding:1rem}
+.cumulative-controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.cumulative-controls button{padding:.5rem .9rem;background:#fff;border:1px solid #62738a;border-radius:5px;color:#21364f;cursor:pointer}
+.cumulative-status{font:13px Menlo,monospace;color:#21364f}
+.cumulative-architecture .story .frame img{min-width:1000px;width:100%;height:auto}
+.cumulative-architecture .story{overflow-x:auto}
+.closing-print-poster{display:none}
+@media print{
+ .protocol-appendix>*,.full-runtime>*{display:block!important}
+ .protocol-appendix pre,.full-runtime pre{font-size:8.5pt;line-height:1.4;white-space:pre-wrap;break-inside:auto}
+ .full-runtime{display:none!important}
+ .protocol-appendix{break-inside:auto!important}
+ .cumulative-architecture{display:none!important}
+ .closing-print-poster{display:block;width:100%;break-inside:avoid}
+ #references{break-before:page}
+}
+@media print{.cumulative-heading{break-before:page;break-after:avoid}}
+@media print{.agent-article .full-runtime{display:block!important;break-inside:auto!important}.agent-article h3{break-after:avoid}}

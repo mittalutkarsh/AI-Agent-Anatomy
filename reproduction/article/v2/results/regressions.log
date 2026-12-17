@@ -1,0 +1,30 @@
+test_fifo_loses_original_but_objective_packing_retains_it (test_regressions.ContextTests.test_fifo_loses_original_but_objective_packing_retains_it) ... ok
+test_orphan_or_missing_observations_fail (test_regressions.ContextTests.test_orphan_or_missing_observations_fail) ... ok
+test_required_objective_does_not_silently_overrun_budget (test_regressions.ContextTests.test_required_objective_does_not_silently_overrun_budget) ... ok
+test_reserve_output_budget (test_regressions.ContextTests.test_reserve_output_budget) ... ok
+test_tool_batches_are_evicted_atomically (test_regressions.ContextTests.test_tool_batches_are_evicted_atomically) ... ok
+test_fixed_index_does_not_fit_query_or_depend_on_query_order (test_regressions.RetrievalMemoryTests.test_fixed_index_does_not_fit_query_or_depend_on_query_order) ... ok
+test_memory_uses_observed_timeout_value_and_enforces_every_cap (test_regressions.RetrievalMemoryTests.test_memory_uses_observed_timeout_value_and_enforces_every_cap) ... ok
+test_retriever_is_an_actual_required_dependency (test_regressions.RetrievalMemoryTests.test_retriever_is_an_actual_required_dependency) ... ok
+test_assistant_content_and_parallel_batch_preserved_once (test_regressions.RuntimeTests.test_assistant_content_and_parallel_batch_preserved_once) ... ok
+test_batch_preflight_prevents_partial_dispatch (test_regressions.RuntimeTests.test_batch_preflight_prevents_partial_dispatch) ... ok
+test_duplicate_ids_invalid_arguments_and_unknown_names_fail (test_regressions.RuntimeTests.test_duplicate_ids_invalid_arguments_and_unknown_names_fail) ... ok
+test_empty_final_message_is_not_success (test_regressions.RuntimeTests.test_empty_final_message_is_not_success) ... ok
+test_empty_tool_call_batch_is_a_protocol_error (test_regressions.RuntimeTests.test_empty_tool_call_batch_is_a_protocol_error) ... ok
+test_limit_reports_no_fabricated_final_answer (test_regressions.RuntimeTests.test_limit_reports_no_fabricated_final_answer) ... ok
+test_plain_text_terminates_on_first_response (test_regressions.RuntimeTests.test_plain_text_terminates_on_first_response) ... ok
+test_rollback_fails_closed_without_explicit_scoped_approval (test_regressions.RuntimeTests.test_rollback_fails_closed_without_explicit_scoped_approval) ... ok
+test_tool_budget_checks_entire_batch (test_regressions.RuntimeTests.test_tool_budget_checks_entire_batch) ... ok
+test_tool_exception_becomes_correlated_observation (test_regressions.RuntimeTests.test_tool_exception_becomes_correlated_observation) ... ok
+test_truncated_generation_is_not_final_success (test_regressions.RuntimeTests.test_truncated_generation_is_not_final_success) ... ok
+test_policy_changes_on_observation_not_case_identifier (test_studies.StudyChecks.test_policy_changes_on_observation_not_case_identifier) ... ok
+test_protocol_completion_is_not_environment_success (test_studies.StudyChecks.test_protocol_completion_is_not_environment_success) ... ok
+test_reported_approval_violations_use_effect_not_proposal (test_studies.StudyChecks.test_reported_approval_violations_use_effect_not_proposal) ... ok
+test_model_exception_counts_attempt_and_preserves_failure (test_terminal_paths.TerminalPaths.test_model_exception_counts_attempt_and_preserves_failure) ... ok
+test_timeout_cleanup_six_preserved_paths (test_terminal_paths.TerminalPaths.test_timeout_cleanup_six_preserved_paths) ... ok
+test_whitespace_and_unsupported_assistant_content_fail (test_terminal_paths.TerminalPaths.test_whitespace_and_unsupported_assistant_content_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.634s
+
+OK

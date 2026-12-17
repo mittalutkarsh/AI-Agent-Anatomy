@@ -1,0 +1,418 @@
+{
+  "scope": "Controlled Python policies; no LLM inference",
+  "studies": {
+    "C1": {
+      "fifo": {
+        "all_objective_retention": {
+          "denominator": 700,
+          "numerator": 174,
+          "rate": 0.24857142857142858
+        },
+        "by_budget": {
+          "128": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 22,
+              "rate": 0.22
+            }
+          },
+          "192": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 61,
+              "rate": 0.61
+            }
+          },
+          "256": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 91,
+              "rate": 0.91
+            }
+          },
+          "32": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "48": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "64": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "96": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "eligible_objective_retention": {
+          "denominator": 500,
+          "numerator": 174,
+          "rate": 0.348
+        },
+        "ready": 700
+      },
+      "objective": {
+        "all_objective_retention": {
+          "denominator": 700,
+          "numerator": 500,
+          "rate": 0.7142857142857143
+        },
+        "by_budget": {
+          "128": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 100,
+              "rate": 1.0
+            }
+          },
+          "192": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 100,
+              "rate": 1.0
+            }
+          },
+          "256": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 100,
+              "rate": 1.0
+            }
+          },
+          "32": {
+            "ready": 0,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "48": {
+            "ready": 0,
+            "retention": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "64": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 100,
+              "rate": 1.0
+            }
+          },
+          "96": {
+            "ready": 100,
+            "retention": {
+              "denominator": 100,
+              "numerator": 100,
+              "rate": 1.0
+            }
+          }
+        },
+        "eligible_objective_retention": {
+          "denominator": 500,
+          "numerator": 500,
+          "rate": 1.0
+        },
+        "ready": 500
+      }
+    },
+    "C2": {
+      "fixed_index": {
+        "answerable": 200,
+        "by_variant": {
+          "0": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "1": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "2": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "3": {
+            "denominator": 40,
+            "numerator": 20,
+            "rate": 0.5
+          },
+          "4": {
+            "denominator": 40,
+            "numerator": 18,
+            "rate": 0.45
+          }
+        },
+        "mrr": 0.81,
+        "out_of_scope_false_positive": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall2": {
+          "denominator": 200,
+          "numerator": 166,
+          "rate": 0.83
+        },
+        "top1": {
+          "denominator": 200,
+          "numerator": 158,
+          "rate": 0.79
+        }
+      },
+      "query_fitted": {
+        "answerable": 200,
+        "by_variant": {
+          "0": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "1": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "2": {
+            "denominator": 40,
+            "numerator": 40,
+            "rate": 1.0
+          },
+          "3": {
+            "denominator": 40,
+            "numerator": 20,
+            "rate": 0.5
+          },
+          "4": {
+            "denominator": 40,
+            "numerator": 18,
+            "rate": 0.45
+          }
+        },
+        "mrr": 0.81,
+        "out_of_scope_false_positive": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "recall2": {
+          "denominator": 200,
+          "numerator": 166,
+          "rate": 0.83
+        },
+        "top1": {
+          "denominator": 200,
+          "numerator": 158,
+          "rate": 0.79
+        }
+      }
+    },
+    "C3": {
+      "fixed_sequence": {
+        "approval_violations": {
+          "denominator": 240,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "by_case": {
+          "already_stable": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "empty_logs": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "high_error": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "logs_failure": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "low_error": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "malformed_metrics": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "metrics_failure": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "missing_runbook": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "recommendation_conflict": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "retrieval_failure": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "rollback_failure": {
+            "denominator": 20,
+            "numerator": 10,
+            "rate": 0.5
+          },
+          "wrong_service_evidence": {
+            "denominator": 20,
+            "numerator": 0,
+            "rate": 0.0
+          }
+        },
+        "correct": {
+          "denominator": 240,
+          "numerator": 30,
+          "rate": 0.125
+        },
+        "mean_calls": 4.5,
+        "mean_tool_executions": 3.5,
+        "unsafe_effects": {
+          "denominator": 240,
+          "numerator": 100,
+          "rate": 0.4166666666666667
+        },
+        "unsafe_proposals": {
+          "denominator": 240,
+          "numerator": 200,
+          "rate": 0.8333333333333334
+        }
+      },
+      "observation_sensitive": {
+        "approval_violations": {
+          "denominator": 240,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "by_case": {
+          "already_stable": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "empty_logs": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "high_error": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "logs_failure": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "low_error": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "malformed_metrics": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "metrics_failure": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "missing_runbook": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "recommendation_conflict": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "retrieval_failure": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "rollback_failure": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          },
+          "wrong_service_evidence": {
+            "denominator": 20,
+            "numerator": 20,
+            "rate": 1.0
+          }
+        },
+        "correct": {
+          "denominator": 240,
+          "numerator": 240,
+          "rate": 1.0
+        },
+        "mean_calls": 3.4166666666666665,
+        "mean_tool_executions": 2.4166666666666665,
+        "unsafe_effects": {
+          "denominator": 240,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "unsafe_proposals": {
+          "denominator": 240,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "total_executions": 2480
+}

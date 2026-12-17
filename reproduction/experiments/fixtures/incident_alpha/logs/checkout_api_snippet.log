@@ -1,0 +1,5 @@
+2026-03-15T14:02:11Z level=info msg="deploy complete version=v42" service=checkout-api
+2026-03-15T14:04:02Z level=warn msg="payment_timeout vendor=stripe ms=200" service=checkout-api trace=aa01
+2026-03-15T14:04:03Z level=error msg="HTTP 502 upstream=checkout-api" service=edge trace=aa02
+2026-03-15T14:04:18Z level=warn msg="payment_timeout vendor=stripe ms=200" service=checkout-api trace=aa03
+2026-03-15T14:05:44Z level=info msg="metric error_rate=0.061" service=checkout-api window=5m

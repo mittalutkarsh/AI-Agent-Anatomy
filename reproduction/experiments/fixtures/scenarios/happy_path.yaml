@@ -1,0 +1,4 @@
+expect_success: true
+approve_rollback: true
+max_steps: 12
+expect_halted_reason: success

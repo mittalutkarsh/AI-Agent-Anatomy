@@ -1,0 +1,9 @@
+{"event": "thought", "text": "Need logs to confirm v42 regression."}
+{"event": "tool_result", "tool": "read_logs"}
+{"event": "thought", "text": "Fetch rollback runbook for checkout-api."}
+{"event": "tool_result", "tool": "retrieve_runbook"}
+{"event": "thought", "text": "Quantify 5xx ratio vs baseline."}
+{"event": "tool_result", "tool": "metrics_query"}
+{"event": "thought", "text": "Ratio > threshold; request rollback to v41."}
+{"event": "tool_result", "tool": "rollback_deploy"}
+{"event": "assistant_text"}

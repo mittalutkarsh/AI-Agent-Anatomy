@@ -1,0 +1,15 @@
+{
+  "system": "You are an incident assistant for checkout-api. Use runbooks and tools.",
+  "turns": [
+    {"role": "user", "content": "Error rate hit 6.1% after deploy v42 on checkout-api."},
+    {"role": "assistant", "content": "I'll check logs and the rollback runbook."},
+    {"role": "tool", "name": "read_logs", "content": "payment_timeout ms=200; error_rate=0.061"},
+    {"role": "assistant", "content": "Pattern matches payment timeout regression in v42."},
+    {"role": "user", "content": "Can we rollback safely?"},
+    {"role": "assistant", "content": "Runbook says rollback_to_v41 when v42 shows 8x baseline."},
+    {"role": "tool", "name": "metrics_query", "content": "baseline_5xx=0.003 current=0.061 ratio=20.3"},
+    {"role": "assistant", "content": "Ratio exceeds threshold; recommending rollback."},
+    {"role": "user", "content": "Execute rollback."},
+    {"role": "assistant", "content": "Requesting policy approval for rollback_to_v41."}
+  ]
+}

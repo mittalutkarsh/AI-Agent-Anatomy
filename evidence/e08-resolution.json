@@ -1,0 +1,690 @@
+{
+  "ok": true,
+  "root_cause": "Unconditional shared cleanup maps every non-max_steps halt to COMPLETED, overwriting timeout FAILED.",
+  "correction": "Only transition a RUNNING session in shared cleanup; preserve terminal states.",
+  "historical": {
+    "result": {
+      "success": false,
+      "steps": 2,
+      "final_message": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m",
+      "halted_reason": "timeout_exhausted",
+      "policy_blocks": 0,
+      "retries": 1
+    },
+    "state": "completed",
+    "events": [
+      {
+        "ts": 1797363676.291911,
+        "event": "state",
+        "from_state": "created",
+        "to_state": "running"
+      },
+      {
+        "ts": 1797363676.291938,
+        "event": "thought",
+        "text": "Need logs to confirm v42 regression.",
+        "mode": "scripted_simulation"
+      },
+      {
+        "ts": 1797363676.2920299,
+        "event": "policy_check",
+        "tool": "read_logs",
+        "decision": "allow",
+        "reason": "read-only or safe tool"
+      },
+      {
+        "ts": 1797363676.292438,
+        "event": "tool_result",
+        "tool": "read_logs",
+        "arguments": {
+          "service": "checkout-api",
+          "lines": 10
+        },
+        "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+      },
+      {
+        "ts": 1797363676.2924428,
+        "event": "tool_error",
+        "error": "timeout",
+        "step": 2
+      },
+      {
+        "ts": 1797363676.292444,
+        "event": "retry",
+        "step": 2,
+        "attempt": 1
+      },
+      {
+        "ts": 1797363676.292445,
+        "event": "tool_error",
+        "error": "timeout",
+        "step": 2
+      },
+      {
+        "ts": 1797363676.29245,
+        "event": "state",
+        "from_state": "running",
+        "to_state": "failed"
+      },
+      {
+        "ts": 1797363676.2924511,
+        "event": "state",
+        "from_state": "failed",
+        "to_state": "completed"
+      }
+    ]
+  },
+  "corrected": {
+    "result": {
+      "success": false,
+      "steps": 2,
+      "final_message": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m",
+      "halted_reason": "timeout_exhausted",
+      "policy_blocks": 0,
+      "retries": 1
+    },
+    "state": "failed",
+    "events": [
+      {
+        "ts": 1797363676.29248,
+        "event": "state",
+        "from_state": "created",
+        "to_state": "running"
+      },
+      {
+        "ts": 1797363676.292502,
+        "event": "thought",
+        "text": "Need logs to confirm v42 regression.",
+        "mode": "scripted_simulation"
+      },
+      {
+        "ts": 1797363676.292577,
+        "event": "policy_check",
+        "tool": "read_logs",
+        "decision": "allow",
+        "reason": "read-only or safe tool"
+      },
+      {
+        "ts": 1797363676.292693,
+        "event": "tool_result",
+        "tool": "read_logs",
+        "arguments": {
+          "service": "checkout-api",
+          "lines": 10
+        },
+        "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+      },
+      {
+        "ts": 1797363676.292695,
+        "event": "tool_error",
+        "error": "timeout",
+        "step": 2
+      },
+      {
+        "ts": 1797363676.292696,
+        "event": "retry",
+        "step": 2,
+        "attempt": 1
+      },
+      {
+        "ts": 1797363676.292696,
+        "event": "tool_error",
+        "error": "timeout",
+        "step": 2
+      },
+      {
+        "ts": 1797363676.2926972,
+        "event": "state",
+        "from_state": "running",
+        "to_state": "failed"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "happy",
+      "config": {
+        "max_steps": 12,
+        "max_retries": 2,
+        "approve_rollback": true,
+        "inject_timeout_on_step": null
+      },
+      "result": {
+        "success": true,
+        "steps": 5,
+        "final_message": "Recommendation: rollback checkout-api to v41. v42 payment_timeout at 200ms matches 6.1% 5xx (20\u00d7 baseline).",
+        "halted_reason": "success",
+        "policy_blocks": 0,
+        "retries": 0
+      },
+      "state": "completed",
+      "messages": 11,
+      "events": [
+        {
+          "ts": 1797363676.29273,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363676.2927418,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363676.292777,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363676.292871,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363676.292889,
+          "event": "thought",
+          "text": "Fetch rollback runbook for checkout-api.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363676.292929,
+          "event": "policy_check",
+          "tool": "retrieve_runbook",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.1691678,
+          "event": "tool_result",
+          "tool": "retrieve_runbook",
+          "arguments": {
+            "query": "checkout-api v42 rollback error rate"
+          },
+          "result_preview": "[Doc:deploy_rollback.md score=0.247]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `ve"
+        },
+        {
+          "ts": 1797363677.169201,
+          "event": "thought",
+          "text": "Quantify 5xx ratio vs baseline.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.169288,
+          "event": "policy_check",
+          "tool": "metrics_query",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.169291,
+          "event": "tool_result",
+          "tool": "metrics_query",
+          "arguments": {
+            "service": "checkout-api",
+            "metric": "error_rate"
+          },
+          "result_preview": "baseline_5xx=0.003 current=0.061 ratio=20.3"
+        },
+        {
+          "ts": 1797363677.169301,
+          "event": "thought",
+          "text": "Ratio > threshold; request rollback to v41.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.169326,
+          "event": "policy_check",
+          "tool": "rollback_deploy",
+          "decision": "allow",
+          "reason": "pre-approved"
+        },
+        {
+          "ts": 1797363677.1693282,
+          "event": "tool_result",
+          "tool": "rollback_deploy",
+          "arguments": {
+            "service": "checkout-api",
+            "target_version": "v41"
+          },
+          "result_preview": "SIMULATED rollback checkout-api -> v41 scheduled"
+        },
+        {
+          "ts": 1797363677.169337,
+          "event": "assistant_text",
+          "content": "Recommendation: rollback checkout-api to v41. v42 payment_timeout at 200ms matches 6.1% 5xx (20\u00d7 baseline)."
+        },
+        {
+          "ts": 1797363677.16934,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "completed"
+        }
+      ]
+    },
+    {
+      "case": "approval",
+      "config": {
+        "max_steps": 12,
+        "max_retries": 2,
+        "approve_rollback": false,
+        "inject_timeout_on_step": null
+      },
+      "result": {
+        "success": false,
+        "steps": 4,
+        "final_message": "blocked:rollback_deploy",
+        "halted_reason": "awaiting_approval",
+        "policy_blocks": 1,
+        "retries": 0
+      },
+      "state": "awaiting_approval",
+      "messages": 8,
+      "events": [
+        {
+          "ts": 1797363677.1693718,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363677.1693802,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.169408,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.169614,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363677.169625,
+          "event": "thought",
+          "text": "Fetch rollback runbook for checkout-api.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1696482,
+          "event": "policy_check",
+          "tool": "retrieve_runbook",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.170971,
+          "event": "tool_result",
+          "tool": "retrieve_runbook",
+          "arguments": {
+            "query": "checkout-api v42 rollback error rate"
+          },
+          "result_preview": "[Doc:deploy_rollback.md score=0.247]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `ve"
+        },
+        {
+          "ts": 1797363677.170986,
+          "event": "thought",
+          "text": "Quantify 5xx ratio vs baseline.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1710231,
+          "event": "policy_check",
+          "tool": "metrics_query",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.1710238,
+          "event": "tool_result",
+          "tool": "metrics_query",
+          "arguments": {
+            "service": "checkout-api",
+            "metric": "error_rate"
+          },
+          "result_preview": "baseline_5xx=0.003 current=0.061 ratio=20.3"
+        },
+        {
+          "ts": 1797363677.1710331,
+          "event": "thought",
+          "text": "Ratio > threshold; request rollback to v41.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1710532,
+          "event": "policy_check",
+          "tool": "rollback_deploy",
+          "decision": "require_approval",
+          "reason": "rollback_deploy needs human approval"
+        },
+        {
+          "ts": 1797363677.1710541,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "awaiting_approval"
+        }
+      ]
+    },
+    {
+      "case": "step_cap",
+      "config": {
+        "max_steps": 2,
+        "max_retries": 2,
+        "approve_rollback": true,
+        "inject_timeout_on_step": null
+      },
+      "result": {
+        "success": false,
+        "steps": 2,
+        "final_message": "[Doc:deploy_rollback.md score=0.247]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md score=0.108]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s.",
+        "halted_reason": "max_steps",
+        "policy_blocks": 0,
+        "retries": 0
+      },
+      "state": "failed",
+      "messages": 6,
+      "events": [
+        {
+          "ts": 1797363677.171081,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363677.1710908,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.171116,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.171215,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363677.171225,
+          "event": "thought",
+          "text": "Fetch rollback runbook for checkout-api.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1712441,
+          "event": "policy_check",
+          "tool": "retrieve_runbook",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.172392,
+          "event": "tool_result",
+          "tool": "retrieve_runbook",
+          "arguments": {
+            "query": "checkout-api v42 rollback error rate"
+          },
+          "result_preview": "[Doc:deploy_rollback.md score=0.247]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `ve"
+        },
+        {
+          "ts": 1797363677.172395,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "failed"
+        }
+      ]
+    },
+    {
+      "case": "no_retry",
+      "config": {
+        "max_steps": 12,
+        "max_retries": 0,
+        "approve_rollback": true,
+        "inject_timeout_on_step": 2
+      },
+      "result": {
+        "success": false,
+        "steps": 2,
+        "final_message": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m",
+        "halted_reason": "timeout_exhausted",
+        "policy_blocks": 0,
+        "retries": 0
+      },
+      "state": "failed",
+      "messages": 4,
+      "events": [
+        {
+          "ts": 1797363677.172418,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363677.17243,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1724632,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.172568,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363677.172569,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.172571,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "failed"
+        }
+      ]
+    },
+    {
+      "case": "one_retry",
+      "config": {
+        "max_steps": 8,
+        "max_retries": 1,
+        "approve_rollback": true,
+        "inject_timeout_on_step": 2
+      },
+      "result": {
+        "success": false,
+        "steps": 2,
+        "final_message": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m",
+        "halted_reason": "timeout_exhausted",
+        "policy_blocks": 0,
+        "retries": 1
+      },
+      "state": "failed",
+      "messages": 4,
+      "events": [
+        {
+          "ts": 1797363677.17259,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363677.1726,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.172631,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.172713,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363677.172714,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.172715,
+          "event": "retry",
+          "step": 2,
+          "attempt": 1
+        },
+        {
+          "ts": 1797363677.172715,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.1727161,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "failed"
+        }
+      ]
+    },
+    {
+      "case": "two_retries",
+      "config": {
+        "max_steps": 12,
+        "max_retries": 2,
+        "approve_rollback": true,
+        "inject_timeout_on_step": 2
+      },
+      "result": {
+        "success": false,
+        "steps": 2,
+        "final_message": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m",
+        "halted_reason": "timeout_exhausted",
+        "policy_blocks": 0,
+        "retries": 2
+      },
+      "state": "failed",
+      "messages": 4,
+      "events": [
+        {
+          "ts": 1797363677.1727319,
+          "event": "state",
+          "from_state": "created",
+          "to_state": "running"
+        },
+        {
+          "ts": 1797363677.17274,
+          "event": "thought",
+          "text": "Need logs to confirm v42 regression.",
+          "mode": "scripted_simulation"
+        },
+        {
+          "ts": 1797363677.1727629,
+          "event": "policy_check",
+          "tool": "read_logs",
+          "decision": "allow",
+          "reason": "read-only or safe tool"
+        },
+        {
+          "ts": 1797363677.172841,
+          "event": "tool_result",
+          "tool": "read_logs",
+          "arguments": {
+            "service": "checkout-api",
+            "lines": 10
+          },
+          "result_preview": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-0"
+        },
+        {
+          "ts": 1797363677.172842,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.172843,
+          "event": "retry",
+          "step": 2,
+          "attempt": 1
+        },
+        {
+          "ts": 1797363677.172843,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.172843,
+          "event": "retry",
+          "step": 2,
+          "attempt": 2
+        },
+        {
+          "ts": 1797363677.172844,
+          "event": "tool_error",
+          "error": "timeout",
+          "step": 2
+        },
+        {
+          "ts": 1797363677.1728451,
+          "event": "state",
+          "from_state": "running",
+          "to_state": "failed"
+        }
+      ]
+    }
+  ],
+  "historical_source_sha256": "6598b5ab6f69a6c514a15579f06da097a7774e2f5b41ec01afb541b274be5c39",
+  "corrected_source_sha256": "95ca74636981bba15eb6bb78f64d5ea51962f61bb2d7c24e7f30bd94324155a7"
+}

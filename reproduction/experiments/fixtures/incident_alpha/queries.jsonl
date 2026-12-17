@@ -1,0 +1,3 @@
+{"id": "q1", "query": "checkout-api error spike after deploy v42 rollback steps", "relevant": ["deploy_rollback.md"]}
+{"id": "q2", "query": "payment_timeout stripe 200ms log meaning", "relevant": ["log_patterns.md"]}
+{"id": "q3", "query": "unrelated kubernetes node drain procedure", "relevant": []}

@@ -1,0 +1,65 @@
+{
+  "verified_on": "2026-12-15",
+  "sources": [
+    {
+      "id": "gpt2",
+      "title": "Radford et al., Language Models are Unsupervised Multitask Learners",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+    },
+    {
+      "id": "transformer",
+      "title": "Vaswani et al., Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "templates",
+      "title": "Hugging Face Transformers, Chat templates",
+      "url": "https://huggingface.co/docs/transformers/main/en/chat_templating"
+    },
+    {
+      "id": "chat",
+      "title": "OpenAI, Chat Completions API reference",
+      "url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+    },
+    {
+      "id": "tools",
+      "title": "OpenAI, Function calling guide",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling"
+    },
+    {
+      "id": "rag",
+      "title": "Lewis et al., Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "react",
+      "title": "Yao et al., ReAct",
+      "url": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "id": "schema",
+      "title": "JSON Schema, validation vocabulary",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation"
+    },
+    {
+      "id": "tfidf",
+      "title": "scikit-learn, Text feature extraction",
+      "url": "https://scikit-learn.org/1.5/modules/feature_extraction.html#text-feature-extraction"
+    },
+    {
+      "id": "agents",
+      "title": "Anthropic, Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+      "id": "retries",
+      "title": "AWS Builders Library, Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+    },
+    {
+      "id": "eval",
+      "title": "Yao et al., tau-bench",
+      "url": "https://arxiv.org/abs/2406.12045"
+    }
+  ]
+}

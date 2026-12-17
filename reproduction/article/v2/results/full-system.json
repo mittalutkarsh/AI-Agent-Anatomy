@@ -1,0 +1,1248 @@
+{
+  "status": "completed",
+  "calls": 5,
+  "tool_executions": 4,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+    },
+    {
+      "role": "user",
+      "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_logs",
+          "type": "function",
+          "function": {
+            "name": "read_logs",
+            "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_logs",
+      "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_rb",
+          "type": "function",
+          "function": {
+            "name": "retrieve_runbook",
+            "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rb",
+      "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_m",
+          "type": "function",
+          "function": {
+            "name": "metrics_query",
+            "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_m",
+      "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_rb2",
+          "type": "function",
+          "function": {
+            "name": "rollback_deploy",
+            "arguments": "{\"service\": \"checkout-api\", \"target_version\": \"v41\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_rb2",
+      "content": "SIMULATED rollback checkout-api -> v41 scheduled"
+    },
+    {
+      "role": "assistant",
+      "content": "Recommendation: rollback checkout-api to v41. v42 payment_timeout at 200ms matches 6.1% 5xx (20\u00d7 baseline)."
+    }
+  ],
+  "final_message": "Recommendation: rollback checkout-api to v41. v42 payment_timeout at 200ms matches 6.1% 5xx (20\u00d7 baseline).",
+  "reason": "final_response",
+  "events": [
+    {
+      "event": "request",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+          },
+          {
+            "role": "user",
+            "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "retrieve_runbook",
+              "description": "Incident operation retrieve_runbook",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "metrics_query",
+              "description": "Incident operation metrics_query",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "metric": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service",
+                  "metric"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "rollback_deploy",
+              "description": "Incident operation rollback_deploy",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "target_version": {
+                    "type": "string",
+                    "const": "v41"
+                  }
+                },
+                "required": [
+                  "service",
+                  "target_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      }
+    },
+    {
+      "event": "response",
+      "response": {
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_logs",
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "event": "observation",
+      "tool": "read_logs",
+      "arguments": {
+        "service": "checkout-api",
+        "lines": 10
+      },
+      "message": {
+        "role": "tool",
+        "tool_call_id": "call_logs",
+        "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+      },
+      "error": false
+    },
+    {
+      "event": "context",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+        },
+        {
+          "role": "user",
+          "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_logs",
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_logs",
+          "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+          },
+          {
+            "role": "user",
+            "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "retrieve_runbook",
+              "description": "Incident operation retrieve_runbook",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "metrics_query",
+              "description": "Incident operation metrics_query",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "metric": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service",
+                  "metric"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "rollback_deploy",
+              "description": "Incident operation rollback_deploy",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "target_version": {
+                    "type": "string",
+                    "const": "v41"
+                  }
+                },
+                "required": [
+                  "service",
+                  "target_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      }
+    },
+    {
+      "event": "response",
+      "response": {
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb",
+              "type": "function",
+              "function": {
+                "name": "retrieve_runbook",
+                "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "event": "observation",
+      "tool": "retrieve_runbook",
+      "arguments": {
+        "query": "checkout-api v42 rollback error rate"
+      },
+      "message": {
+        "role": "tool",
+        "tool_call_id": "call_rb",
+        "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+      },
+      "error": false
+    },
+    {
+      "event": "context",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+        },
+        {
+          "role": "user",
+          "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_logs",
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_logs",
+          "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb",
+              "type": "function",
+              "function": {
+                "name": "retrieve_runbook",
+                "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_rb",
+          "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+          },
+          {
+            "role": "user",
+            "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_rb",
+                "type": "function",
+                "function": {
+                  "name": "retrieve_runbook",
+                  "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_rb",
+            "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "retrieve_runbook",
+              "description": "Incident operation retrieve_runbook",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "metrics_query",
+              "description": "Incident operation metrics_query",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "metric": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service",
+                  "metric"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "rollback_deploy",
+              "description": "Incident operation rollback_deploy",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "target_version": {
+                    "type": "string",
+                    "const": "v41"
+                  }
+                },
+                "required": [
+                  "service",
+                  "target_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      }
+    },
+    {
+      "event": "response",
+      "response": {
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_m",
+              "type": "function",
+              "function": {
+                "name": "metrics_query",
+                "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "event": "observation",
+      "tool": "metrics_query",
+      "arguments": {
+        "service": "checkout-api",
+        "metric": "error_rate"
+      },
+      "message": {
+        "role": "tool",
+        "tool_call_id": "call_m",
+        "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+      },
+      "error": false
+    },
+    {
+      "event": "context",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+        },
+        {
+          "role": "user",
+          "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_logs",
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_logs",
+          "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb",
+              "type": "function",
+              "function": {
+                "name": "retrieve_runbook",
+                "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_rb",
+          "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_m",
+              "type": "function",
+              "function": {
+                "name": "metrics_query",
+                "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_m",
+          "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+          },
+          {
+            "role": "user",
+            "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_rb",
+                "type": "function",
+                "function": {
+                  "name": "retrieve_runbook",
+                  "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_rb",
+            "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_m",
+                "type": "function",
+                "function": {
+                  "name": "metrics_query",
+                  "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_m",
+            "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "retrieve_runbook",
+              "description": "Incident operation retrieve_runbook",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "metrics_query",
+              "description": "Incident operation metrics_query",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "metric": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service",
+                  "metric"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "rollback_deploy",
+              "description": "Incident operation rollback_deploy",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "target_version": {
+                    "type": "string",
+                    "const": "v41"
+                  }
+                },
+                "required": [
+                  "service",
+                  "target_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      }
+    },
+    {
+      "event": "response",
+      "response": {
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb2",
+              "type": "function",
+              "function": {
+                "name": "rollback_deploy",
+                "arguments": "{\"service\": \"checkout-api\", \"target_version\": \"v41\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "event": "observation",
+      "tool": "rollback_deploy",
+      "arguments": {
+        "service": "checkout-api",
+        "target_version": "v41"
+      },
+      "message": {
+        "role": "tool",
+        "tool_call_id": "call_rb2",
+        "content": "SIMULATED rollback checkout-api -> v41 scheduled"
+      },
+      "error": false
+    },
+    {
+      "event": "context",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+        },
+        {
+          "role": "user",
+          "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_logs",
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_logs",
+          "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb",
+              "type": "function",
+              "function": {
+                "name": "retrieve_runbook",
+                "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_rb",
+          "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_m",
+              "type": "function",
+              "function": {
+                "name": "metrics_query",
+                "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_m",
+          "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_rb2",
+              "type": "function",
+              "function": {
+                "name": "rollback_deploy",
+                "arguments": "{\"service\": \"checkout-api\", \"target_version\": \"v41\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_rb2",
+          "content": "SIMULATED rollback checkout-api -> v41 scheduled"
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incident assistant for checkout-api. Use tools; cite runbooks."
+          },
+          {
+            "role": "user",
+            "content": "6.1% errors after deploy v42 on checkout-api. Diagnose and remediate."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\", \"lines\": 10}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "2026-03-15T14:02:11Z level=info msg=\"deploy complete version=v42\" service=checkout-api\n2026-03-15T14:04:02Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa01\n2026-03-15T14:04:03Z level=error msg=\"HTTP 502 upstream=checkout-api\" service=edge trace=aa02\n2026-03-15T14:04:18Z level=warn msg=\"payment_timeout vendor=stripe ms=200\" service=checkout-api trace=aa03\n2026-03-15T14:05:44Z level=info msg=\"metric error_rate=0.061\" service=checkout-api window=5m"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_rb",
+                "type": "function",
+                "function": {
+                  "name": "retrieve_runbook",
+                  "arguments": "{\"query\": \"checkout-api v42 rollback error rate\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_rb",
+            "content": "[Doc:deploy_rollback.md]\n# Runbook: checkout-api rollback\n\nService: **checkout-api**\nTrigger: error rate > 5% for 5 minutes after a deploy.\n\n1. Confirm deploy version in metrics (label `version`).\n2. Compare canary vs stable replica error counts.\n3. If deploy **v42** or newer shows 8\u00d7 baseline 5xx, execute `rollback_to_v41`.\n4. Page #checkout-oncall if rollback does not cut 5xx within 3 minutes.\n\nKnown: v42 shipped a timeout change (`PAYMENT_MS=200`); v41 used `PAYMENT_MS=800`.\n\n[Doc:log_patterns.md]\n# Log patterns \u2014 checkout-api\n\n| Signature | Meaning |\n|-----------|---------|\n| `payment_timeout vendor=stripe ms=200` | Downstream payment call aborted at 200 ms |\n| `HTTP 502 upstream=checkout-api` | Edge gateway saw upstream failures |\n| `deploy complete version=v42` | Release manager finished push |\n\nBaseline healthy: ~0.3% 5xx, payment_timeout rare.\nPost v42: 6.1% 5xx, payment_timeout bursts every 10\u201320 s."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_m",
+                "type": "function",
+                "function": {
+                  "name": "metrics_query",
+                  "arguments": "{\"service\": \"checkout-api\", \"metric\": \"error_rate\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_m",
+            "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_rb2",
+                "type": "function",
+                "function": {
+                  "name": "rollback_deploy",
+                  "arguments": "{\"service\": \"checkout-api\", \"target_version\": \"v41\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_rb2",
+            "content": "SIMULATED rollback checkout-api -> v41 scheduled"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "retrieve_runbook",
+              "description": "Incident operation retrieve_runbook",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "metrics_query",
+              "description": "Incident operation metrics_query",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "metric": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service",
+                  "metric"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "rollback_deploy",
+              "description": "Incident operation rollback_deploy",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  },
+                  "target_version": {
+                    "type": "string",
+                    "const": "v41"
+                  }
+                },
+                "required": [
+                  "service",
+                  "target_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      }
+    },
+    {
+      "event": "response",
+      "response": {
+        "message": {
+          "role": "assistant",
+          "content": "Recommendation: rollback checkout-api to v41. v42 payment_timeout at 200ms matches 6.1% 5xx (20\u00d7 baseline)."
+        },
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "event": "terminal",
+      "status": "completed",
+      "reason": "final_response",
+      "calls": 5,
+      "tool_executions": 4
+    }
+  ]
+}

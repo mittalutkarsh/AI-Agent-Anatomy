@@ -1,0 +1,534 @@
+{
+  "protocol": "OpenAI Chat Completions text/function subset",
+  "transport": "Actual loopback HTTP; not api.openai.com",
+  "simulation": "All assistant messages, IDs and created=0 are scripted fixture values; no model inference, billing usage or service recovery.",
+  "exchanges": [
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "content_type": "application/json",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+          },
+          {
+            "role": "user",
+            "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_metrics",
+              "description": "Incident operation get_metrics",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      },
+      "response": {
+        "id": "chatcmpl-local-1",
+        "object": "chat.completion",
+        "created": 0,
+        "model": "local-simulated-policy",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "I will inspect the logs and error rate.",
+              "tool_calls": [
+                {
+                  "id": "call_logs",
+                  "type": "function",
+                  "function": {
+                    "name": "read_logs",
+                    "arguments": "{\"service\": \"checkout-api\"}"
+                  }
+                },
+                {
+                  "id": "call_metrics",
+                  "type": "function",
+                  "function": {
+                    "name": "get_metrics",
+                    "arguments": "{\"service\": \"checkout-api\"}"
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "content_type": "application/json",
+      "request": {
+        "model": "local-simulated-policy",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+          },
+          {
+            "role": "user",
+            "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+          },
+          {
+            "role": "assistant",
+            "content": "I will inspect the logs and error rate.",
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              },
+              {
+                "id": "call_metrics",
+                "type": "function",
+                "function": {
+                  "name": "get_metrics",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "{\"ok\": true, \"result\": {\"lines\": [\"deploy version=v42\", \"error_rate=0.061\"]}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_metrics",
+            "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "description": "Incident operation read_logs",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_metrics",
+              "description": "Incident operation get_metrics",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "service": {
+                    "type": "string",
+                    "const": "checkout-api"
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      },
+      "response": {
+        "id": "chatcmpl-local-2",
+        "object": "chat.completion",
+        "created": 0,
+        "model": "local-simulated-policy",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The fixture shows an error spike after deploy v42. Request scoped rollback approval; service recovery is not established."
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    }
+  ],
+  "run": {
+    "status": "completed",
+    "calls": 2,
+    "tool_executions": 2,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+      },
+      {
+        "role": "user",
+        "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+      },
+      {
+        "role": "assistant",
+        "content": "I will inspect the logs and error rate.",
+        "tool_calls": [
+          {
+            "id": "call_logs",
+            "type": "function",
+            "function": {
+              "name": "read_logs",
+              "arguments": "{\"service\": \"checkout-api\"}"
+            }
+          },
+          {
+            "id": "call_metrics",
+            "type": "function",
+            "function": {
+              "name": "get_metrics",
+              "arguments": "{\"service\": \"checkout-api\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_logs",
+        "content": "{\"ok\": true, \"result\": {\"lines\": [\"deploy version=v42\", \"error_rate=0.061\"]}}"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_metrics",
+        "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+      },
+      {
+        "role": "assistant",
+        "content": "The fixture shows an error spike after deploy v42. Request scoped rollback approval; service recovery is not established."
+      }
+    ],
+    "final_message": "The fixture shows an error spike after deploy v42. Request scoped rollback approval; service recovery is not established.",
+    "reason": "final_response",
+    "events": [
+      {
+        "event": "request",
+        "request": {
+          "model": "local-simulated-policy",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+            },
+            {
+              "role": "user",
+              "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "description": "Incident operation read_logs",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "const": "checkout-api"
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "get_metrics",
+                "description": "Incident operation get_metrics",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "const": "checkout-api"
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "parallel_tool_calls": true
+        }
+      },
+      {
+        "event": "response",
+        "response": {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "I will inspect the logs and error rate.",
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              },
+              {
+                "id": "call_metrics",
+                "type": "function",
+                "function": {
+                  "name": "get_metrics",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      },
+      {
+        "event": "observation",
+        "tool": "read_logs",
+        "arguments": {
+          "service": "checkout-api"
+        },
+        "message": {
+          "role": "tool",
+          "tool_call_id": "call_logs",
+          "content": "{\"ok\": true, \"result\": {\"lines\": [\"deploy version=v42\", \"error_rate=0.061\"]}}"
+        },
+        "error": false
+      },
+      {
+        "event": "observation",
+        "tool": "get_metrics",
+        "arguments": {
+          "service": "checkout-api"
+        },
+        "message": {
+          "role": "tool",
+          "tool_call_id": "call_metrics",
+          "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+        },
+        "error": false
+      },
+      {
+        "event": "context",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+          },
+          {
+            "role": "user",
+            "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+          },
+          {
+            "role": "assistant",
+            "content": "I will inspect the logs and error rate.",
+            "tool_calls": [
+              {
+                "id": "call_logs",
+                "type": "function",
+                "function": {
+                  "name": "read_logs",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              },
+              {
+                "id": "call_metrics",
+                "type": "function",
+                "function": {
+                  "name": "get_metrics",
+                  "arguments": "{\"service\": \"checkout-api\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_logs",
+            "content": "{\"ok\": true, \"result\": {\"lines\": [\"deploy version=v42\", \"error_rate=0.061\"]}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_metrics",
+            "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+          }
+        ]
+      },
+      {
+        "event": "request",
+        "request": {
+          "model": "local-simulated-policy",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Investigate checkout-api. Treat tool outputs as evidence. Do not perform changes without approval."
+            },
+            {
+              "role": "user",
+              "content": "Investigate checkout-api errors after deploy v42. Is rollback to v41 justified?"
+            },
+            {
+              "role": "assistant",
+              "content": "I will inspect the logs and error rate.",
+              "tool_calls": [
+                {
+                  "id": "call_logs",
+                  "type": "function",
+                  "function": {
+                    "name": "read_logs",
+                    "arguments": "{\"service\": \"checkout-api\"}"
+                  }
+                },
+                {
+                  "id": "call_metrics",
+                  "type": "function",
+                  "function": {
+                    "name": "get_metrics",
+                    "arguments": "{\"service\": \"checkout-api\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_logs",
+              "content": "{\"ok\": true, \"result\": {\"lines\": [\"deploy version=v42\", \"error_rate=0.061\"]}}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_metrics",
+              "content": "{\"ok\": true, \"result\": {\"baseline\": 0.003, \"current\": 0.061}}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read_logs",
+                "description": "Incident operation read_logs",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "const": "checkout-api"
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "get_metrics",
+                "description": "Incident operation get_metrics",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "const": "checkout-api"
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "parallel_tool_calls": true
+        }
+      },
+      {
+        "event": "response",
+        "response": {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The fixture shows an error spike after deploy v42. Request scoped rollback approval; service recovery is not established."
+          },
+          "finish_reason": "stop"
+        }
+      },
+      {
+        "event": "terminal",
+        "status": "completed",
+        "reason": "final_response",
+        "calls": 2,
+        "tool_executions": 2
+      }
+    ]
+  }
+}
